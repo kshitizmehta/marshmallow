@@ -7,15 +7,11 @@ These are necessary to avoid circular imports between schema.py and fields.py.
     This module is treated as private API.
     Users should not need to use this module directly.
 """
-
 from __future__ import annotations
-
 from abc import ABC, abstractmethod
-
 
 class FieldABC(ABC):
     """Abstract base class from which all Field classes inherit."""
-
     parent = None
     name = None
     root = None
@@ -36,30 +32,21 @@ class FieldABC(ABC):
     def _deserialize(self, value, attr, data, **kwargs):
         pass
 
-
 class SchemaABC(ABC):
     """Abstract base class from which all Schemas inherit."""
 
     @abstractmethod
-    def dump(self, obj, *, many: bool | None = None):
+    def dump(self, obj, *, many: bool | None=None):
         pass
 
     @abstractmethod
-    def dumps(self, obj, *, many: bool | None = None):
+    def dumps(self, obj, *, many: bool | None=None):
         pass
 
     @abstractmethod
-    def load(self, data, *, many: bool | None = None, partial=None, unknown=None):
+    def load(self, data, *, many: bool | None=None, partial=None, unknown=None):
         pass
 
     @abstractmethod
-    def loads(
-        self,
-        json_data,
-        *,
-        many: bool | None = None,
-        partial=None,
-        unknown=None,
-        **kwargs,
-    ):
+    def loads(self, json_data, *, many: bool | None=None, partial=None, unknown=None, **kwargs):
         pass
